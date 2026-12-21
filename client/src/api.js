@@ -21,4 +21,12 @@ export const api = {
   create: (body) => request('/expenses', 'POST', body),
   update: (id, body) => request(`/expenses/${id}`, 'PATCH', body),
   remove: (id) => request(`/expenses/${id}`, 'DELETE'),
+  budget: {
+    get: (month) => request(`/budgets/${month}`),
+    set: (month, amount) => request(`/budgets/${month}`, 'PUT', { amount }),
+  },
+  profile: {
+    get: () => request('/profile'),
+    update: (body) => request('/profile', 'PATCH', body),
+  },
 };
